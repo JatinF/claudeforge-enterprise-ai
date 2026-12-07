@@ -1,0 +1,33 @@
+{
+  "notice": "SYNTHETIC_HARBOR_NOT_A_CUSTOMER",
+  "engine": "local_coding_agent_not_claude_code",
+  "gates": {
+    "claude-agent-sdk-process": "not-run",
+    "claude-code-session": "not-run",
+    "hosted-model-run": "not-run",
+    "remote-mcp": "not-run",
+    "customer-production-deploy": "not-run",
+    "claude-code-binary": "present-session-not-run"
+  },
+  "n": 2,
+  "passed": 2,
+  "patch_correctness": 1.0,
+  "ci_repair_score": 1.0,
+  "details": [
+    {
+      "id": "add_cents",
+      "ok": true,
+      "tests_passed": true
+    },
+    {
+      "id": "wrong_patch",
+      "ok": true,
+      "tests_passed": false
+    }
+  ],
+  "git_push_denied": true,
+  "pytest_allowed": true,
+  "hosted_model_run": "not-run",
+  "tokens": 0,
+  "price": null
+}

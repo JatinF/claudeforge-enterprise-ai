@@ -1,0 +1,20 @@
+{
+  "notice": "SYNTHETIC_HARBOR_NOT_A_CUSTOMER",
+  "kind": "local_fixture_dashboard_not_github_insights",
+  "dora": {
+    "lead_time_hours": 4.0,
+    "deployment_frequency": 0.0,
+    "change_fail_rate": 0.0,
+    "mttr_hours": null,
+    "note": "deployment_frequency is 0 because production_deployed stays false"
+  },
+  "space": {
+    "source": "simulated_self_report_not_a_survey",
+    "satisfaction": null,
+    "performance": 1.0,
+    "activity": 2,
+    "communication": null,
+    "efficiency": null
+  },
+  "production_deployed": false
+}

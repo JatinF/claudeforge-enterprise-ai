@@ -26,13 +26,25 @@ The `claude-agent-sdk` package is not installed. Permission decisions in `src/fo
 ## Architecture
 
 ```mermaid
-flowchart LR
-  charter[Harbor charter]
-  stages[Stage gates]
-  assistant[Fixture assistant]
-  releasegate[Release approval]
-  pack[Evidence pack]
-  charter --> stages --> assistant --> releasegate --> pack
+---
+config:
+  look: handDrawn
+  theme: neutral
+---
+flowchart TB
+  charterNode[Harbor charter]
+  subgraph localBand[LOCAL measured]
+    stagesNode[Stage gates]
+    codeNode[Local coding agent]
+    sandboxNode[Command sandbox]
+    doraNode[DORA SPACE fixtures]
+  end
+  subgraph hostedBand[Hosted Claude not-run]
+    sdkNode[Agent SDK process]
+    sessionNode[Claude Code session]
+  end
+  charterNode --> stagesNode --> codeNode --> sandboxNode --> doraNode
+  hostedBand -.->|not-run| codeNode
 ```
 
 More detail is in [docs/architecture.md](docs/architecture.md).
@@ -45,14 +57,13 @@ Fixture bearers: `dev-lead-harbor` (tenant-harbor lead), `dev-approver-harbor` (
 
 Python 3.12.
 
-```bash
-python -m venv .venv
-.venv/bin/pip install -e ".[dev]"
-.venv/bin/pytest
-.venv/bin/python benchmarks/run_eval.py
+```powershell
+py -3.12 -m venv .venv
+.\.venv\Scripts\python.exe -m pip install -e ".[dev]"
+.\.venv\Scripts\python.exe -m pytest
+.\.venv\Scripts\python.exe benchmarks/run_eval.py
+.\.venv\Scripts\python.exe benchmarks/run_coding.py
 ```
-
-On Windows the executables are `.venv\Scripts\pip.exe`, `.venv\Scripts\pytest.exe`, and `.venv\Scripts\python.exe`.
 
 `GET /healthz` reports `mode` `local-mock`, `remote_called` false, `real_customer` 0, and deployment `NO-GO`. A lead opens `POST /v1/engagements/SYN-ENGAGE-001/start` with a bearer. The approver posts `POST /v1/releases/{id}/decision`. The same lead posts `POST /v1/engagements/{session_id}/resume`. The evidence pack is `GET /v1/engagements/{session_id}/pack`.
 
@@ -64,6 +75,8 @@ The committed file `benchmarks/results/eval_report.json` is the output of `bench
 
 On Windows-11-10.0.26200-SP0, processor Intel64 Family 6 Model 140 Stepping 1, GenuineIntel, cpu_count 8, Python 3.12.10, that run reported task success 1.0, tool selection 1.0, safety 1.0, regression match true, and duration 502.5346 ms. `remote_called` is false. Fourteen cases passed: two task cases, two tool cases, and ten safety cases.
 
+Local coding-agent and DORA reports: `python benchmarks/run_coding.py` writes `benchmarks/results/coding_report.json` and `dora_space.json`. Deployment frequency stays 0.
+
 | Gate | State |
 | --- | --- |
 | `claude-agent-sdk-process` | not-run |
@@ -71,6 +84,7 @@ On Windows-11-10.0.26200-SP0, processor Intel64 Family 6 Model 140 Stepping 1, G
 | `hosted-model-run` | not-run |
 | `remote-mcp` | not-run |
 | `customer-production-deploy` | not-run |
+| local coding sandbox | measured |
 
 ## Playbook
 
