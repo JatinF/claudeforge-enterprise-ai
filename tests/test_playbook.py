@@ -1,4 +1,4 @@
-"""CI executes the playbook contract. Claude Code itself is not launched."""
+"""CI executes the local playbook contract."""
 
 import importlib.util
 
@@ -66,7 +66,7 @@ def test_readme_bounds_and_the_agent_sdk_process_is_absent():
     assert "SYN-GRANT-001" not in architecture
     assert SECRET_MATERIAL not in readme
     assert SECRET_MATERIAL not in architecture
-    assert "flowchart LR" in architecture
-    assert "charter" in architecture
-    assert "releasegate" in architecture
+    for name in ("sketch-architecture", "sketch-permissions"):
+        assert f"diagrams/{name}.svg" in architecture
+        assert (ROOT / "docs" / "diagrams" / f"{name}.svg").is_file()
     assert importlib.util.find_spec("claude_agent_sdk") is None
