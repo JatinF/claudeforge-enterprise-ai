@@ -5,7 +5,7 @@ build-backend = "setuptools.build_meta"
 [project]
 name = "claudeforge-enterprise-ai"
 version = "0.1.0"
-description = "In-process reference kit for a governed Claude-assisted SDLC. Hosted Claude and Claude Code are not-run."
+description = "In-process reference kit for governed software delivery."
 readme = "README.md"
 requires-python = ">=3.12"
 license = { text = "MIT" }

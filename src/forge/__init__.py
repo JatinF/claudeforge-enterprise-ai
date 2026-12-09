@@ -1,8 +1,8 @@
-"""In-process transformation kit for a governed, Claude-assisted SDLC.
+"""In-process transformation kit for governed software delivery.
 
 Assistant turns are fixtures parsed by the Anthropic SDK. This package does not
-call the Claude Agent SDK process, Claude Code, or a hosted model, and it does
-not deploy to a customer environment.
+start an external agent process, call a hosted model, or deploy to a customer
+environment.
 """
 
 __version__ = "0.1.0"

@@ -1,6 +1,6 @@
 # Transformation playbook
 
-60-minute kit for this reference implementation. CI runs the checks in `tests/test_playbook.py`. A Claude Code session is not-run. The gate `claude-code-session` stays not-run.
+60-minute kit for this reference implementation. CI runs the checks in `tests/test_playbook.py`. The gate `claude-code-session` stays not-run.
 
 Work in a checkout of this repository. Use Python 3.12 and `pip install -e ".[dev]"`. Do not point the exercises at a hosted model.
 

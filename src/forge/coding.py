@@ -1,4 +1,4 @@
-"""Local coding-agent loop. Claude Code and hosted models are not-run."""
+"""Local coding-agent loop with fixture responses."""
 
 from __future__ import annotations
 

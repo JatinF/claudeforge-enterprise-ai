@@ -1,8 +1,7 @@
 """Tool permissions for delivery sessions.
 
 Deny rules are applied before the permission mode. A child session on dontAsk
-does not call the callback. The Claude Agent SDK process and Claude Code hooks
-are not-run. A hook callable is a local stand-in for the first step.
+does not call the callback. A local hook callable represents the first step.
 """
 
 from collections.abc import Callable

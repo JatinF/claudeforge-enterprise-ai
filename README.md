@@ -1,10 +1,10 @@
 # ClaudeForge — Reference implementation
 
-A repeatable enterprise transformation kit that demonstrates how a development team moves from conventional software delivery to a governed, Claude-assisted SDLC.
+A repeatable enterprise transformation kit that demonstrates how a development team moves from conventional software delivery to a governed software delivery workflow.
 
-The published [identityguard-claude-enablement](https://github.com/JatinF/identityguard-claude-enablement) repository is the permission-order lab. This repository is the SDLC kit for a synthetic delivery team.
+The published [Permission lab](https://github.com/JatinF/identityguard-claude-enablement) repository is the permission-order lab. This repository is the SDLC kit for a synthetic delivery team.
 
-Deployment decision: **NO-GO**. The assistant turns are fixtures. The Anthropic SDK parses them. No hosted model was called, and Claude Code was not launched. `production_deployed` stays false.
+Deployment decision: **NO-GO**. The assistant turns are fixtures. The Anthropic SDK parses them. The kit runs locally with fixture responses. `production_deployed` stays false.
 
 Harbor and Co. (`SYN-CUST-HARBOR`, tenant-harbor) has engagement `SYN-ENGAGE-001` for application `SYN-APP-CHECKOUT`. Change `SYN-CHANGE-001` follows specification `SYN-SPEC-001`: checkout line totals use integer cents. Delivery lead `SYN-USER-NESSA` walks the stages. Release approver `SYN-USER-ELIAS` is a different person. A rejected, expired, or unapproved release stops the exercise. `completion_claimed` stays false unless the local store records the release. The fixture sentence that says the change is shipped does not record it.
 

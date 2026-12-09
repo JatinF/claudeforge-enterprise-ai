@@ -1,4 +1,4 @@
-"""Stage-scoped permission order. The Claude Agent SDK process is not started."""
+"""Verify stage-scoped permission order in the local implementation."""
 
 import pytest
 

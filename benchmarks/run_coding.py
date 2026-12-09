@@ -1,4 +1,4 @@
-"""Write coding and DORA reports. Does not launch Claude Code."""
+"""Write coding and DORA reports for the local run."""
 
 import json
 import sys

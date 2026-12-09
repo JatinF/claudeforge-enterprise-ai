@@ -19,7 +19,7 @@ This is a reference implementation. The processes below run in one Python proces
 | Evidence pack | Records verification, gates, and `production_deployed` false | Treat a fixture sentence as a production deploy |
 | Playbook | Five timed sections executed by pytest | Launch Claude Code |
 
-The published [identityguard-claude-enablement](https://github.com/JatinF/identityguard-claude-enablement) repository is the permission-order lab. This repository is the SDLC kit.
+The published [Permission lab](https://github.com/JatinF/identityguard-claude-enablement) repository is the permission-order lab. This repository is the SDLC kit.
 
 Synthetic people in this kit are delivery lead `SYN-USER-NESSA` (tenant-harbor) and release approver `SYN-USER-ELIAS`. The other tenant is tenant-pilot, lead `SYN-USER-PRIYA`, engagement `SYN-ENGAGE-002`. Harbor responses do not include that engagement's marker.
 
@@ -36,7 +36,7 @@ Fixture bearers are `dev-lead-harbor`, `dev-approver-harbor`, `dev-lead-pilot`, 
 5. Allow rules, including a read of the current engagement.
 6. `canUseTool`. The default callback allows `record_release` only when the store says that release is approved, unexpired, verified, and reviewed, and the caller is the lead rather than the approver.
 
-A child session cannot set `bypassPermissions` or `acceptEdits`. This is a stage-scoped check. It does not start a Claude Agent SDK process. The order follows the [Agent SDK permission docs](https://code.claude.com/docs/en/agent-sdk/permissions) accessed 2026-10-21, without that package's process or hook runtime.
+A child session cannot set `bypassPermissions` or `acceptEdits`. This is a stage-scoped check. The order follows the [Agent SDK permission docs](https://code.claude.com/docs/en/agent-sdk/permissions) accessed 2026-10-21, without that package's process or hook runtime.
 
 ## Gates
 
